@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>贝德莱特海外获客工作台</title>
+<style>
+  :root {
+    font-family: 'Microsoft YaHei UI', 'PingFang SC', system-ui, sans-serif;
+    color: #172925;
+    background: #f5f7f6;
+    --ink: #172925;
+    --accent: #146954;
+    --muted: #576961;
+    --line: #e1e8e3;
+    --surface: #fff;
+    --soft: #f3f8f5;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; }
+  header { background: var(--surface); border-bottom: 1px solid var(--line); }
+  header > div, main { width: min(1380px, 100%); margin: auto; padding: 0 38px; }
+  header > div { display: flex; align-items: center; gap: 48px; min-height: 70px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 750; letter-spacing: .015em; }
+  .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; flex: none; color: #daf7c9; background: #163f35; border-radius: 10px; font-size: 21px; line-height: 1; }
+  .worknav { display: flex; align-self: stretch; gap: 20px; }
+  .worknav button { height: 100%; padding: 0 7px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: var(--muted); white-space: nowrap; background: transparent; font-size: 14px; }
+  .worknav button[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 700; }
+  .worknav button:hover { color: var(--accent); background: transparent; }
+  main { padding-top: 29px; padding-bottom: 40px; }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: clamp(27px, 3.8vw, 37px); letter-spacing: -.045em; font-weight: 780; }
+  h2 { font-size: clamp(20px, 3vw, 27px); line-height: 1.28; letter-spacing: -.025em; overflow-wrap: anywhere; }
+  h3 { font-size: 15px; }
+  p, dd { line-height: 1.65; }
+  .heading-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+  .intro { margin-top: 6px; color: var(--muted); font-size: 14px; }
+  .layout { display: grid; grid-template-columns: minmax(280px, .8fr) minmax(475px, 1.65fr); gap: 18px; align-items: start; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; min-width: 0; box-shadow: 0 1px 2px #17362b06; }
+  .panel-head, .section { padding: 19px 24px; }
+  .panel-head { border-bottom: 1px solid var(--line); }
+  .section + .section { border-top: 1px solid var(--line); }
+  .detail-head { padding-top: 23px; padding-bottom: 22px; }
+  .details-section h3 { font-size: 16px; }
+  .row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .between { justify-content: space-between; }
+  .actions { margin: 16px 0 8px; }
+  .run-panel { flex: none; justify-content: flex-end; padding-top: 4px; }
+  .run-status { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+  .run-status[data-error="true"] { color: #96380c; }
+  .metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 21px; overflow: hidden; }
+  .metric { padding: 14px 19px; line-height: 1.35; }
+  .metric + .metric { border-left: 1px solid var(--line); }
+  .metric strong { display: block; font-size: 26px; font-variant-numeric: tabular-nums; letter-spacing: -.04em; line-height: 1.1; font-weight: 750; }
+  .metric span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
+  .term-picker { display: grid; gap: 7px; max-height: 235px; overflow: auto; padding: 7px 2px; }
+  .term-picker label { display: flex; align-items: center; font-weight: 400; }
+  .term-picker input { width: auto; }
+  #mobile-details { overflow-wrap: anywhere; }
+  button, input, textarea, select { font: inherit; }
+  button, .button { background: var(--surface); border: 1px solid #d8e1dc; color: var(--ink); border-radius: 8px; cursor: pointer; padding: 8px 12px; font-size: 13px; line-height: 1.45; transition: background .15s, border-color .15s; }
+  button:hover, .button:hover { border-color: var(--accent); background: #f5faf7; }
+  button:disabled { opacity: .55; cursor: default; }
+  button.primary { background: var(--accent); color: white; border-color: var(--accent); font-weight: 700; }
+  button.primary:hover { background: #0f5546; }
+  input, select, textarea { width: 100%; min-width: 0; border: 1px solid #d8e1dc; border-radius: 8px; padding: 9px 11px; color: var(--ink); background: var(--surface); font-size: 13px; font-weight: 400; }
+  input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible { outline: 2px solid #398f76; outline-offset: 2px; }
+  textarea { resize: vertical; line-height: 1.55; }
+  #search { margin-top: 13px; }
+  .count, .hint, .micro { color: var(--muted); font-size: 12px; }
+  .hint { margin-top: 8px; }
+  .keywords { border-top: 1px solid var(--line); padding: 10px 20px 13px; font-size: 13px; }
+  .keywords summary { cursor: pointer; }
+  .keywords ul { margin: 9px 0 0; padding-left: 19px; line-height: 1.65; }
+  #priority-filter, #crm-filter { margin-top: 8px; }
+  .pill { display: inline-block; width: fit-content; max-width: 100%; border-radius: 6px; padding: 3px 8px; font-size: 12px; background: #ebf5ee; color: #1e6249; overflow-wrap: anywhere; }
+  .pill.warn, .pill[data-level="B"] { background: #fcf2df; color: #79521b; }
+  .pill[data-level="C"] { background: #edf0f3; color: #4e5963; }
+  .pill[data-level="A"] { background: #e0f2e6; color: #175b42; }
+  .list { padding: 7px; max-height: 650px; overflow: auto; scrollbar-width: thin; }
+  .lead { text-align: left; display: block; width: 100%; padding: 12px 13px; border-color: transparent; }
+  .lead + .lead { margin-top: 2px; }
+  .lead[aria-current="true"] { background: #edf6ef; border-color: #b9d6c3; }
+  .lead-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .lead strong { display: block; color: var(--ink); font-size: 14px; overflow-wrap: anywhere; }
+  .lead .pill { flex: none; }
+  .lead .micro { display: block; margin-top: 4px; line-height: 1.55; }
+  .empty { min-height: 162px; display: grid; place-items: center; text-align: center; padding: 28px 20px; color: var(--muted); font-size: 14px; }
+  dl { margin: 15px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 22px; }
+  .score-card { background: var(--soft); border: 1px solid #e5ede7; border-radius: 9px; padding: 10px 12px; }
+  .score-card dd { line-height: 1.65; }
+  dt { color: var(--muted); font-size: 12px; }
+  dd { margin: 3px 0 0; font-size: 13px; overflow-wrap: anywhere; white-space: pre-wrap; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .full { grid-column: 1 / -1; }
+  .draft-form, .form-grid { display: grid; gap: 11px; margin-top: 12px; }
+  .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .followup-form { margin-bottom: 15px; }
+  .followup-log { border-top: 1px solid var(--line); padding-top: 12px; }
+  .followup-log p { margin-top: 6px; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+  #detail { scroll-margin: 14px; }
+  label { display: grid; gap: 5px; font-size: 13px; font-weight: 600; }
+  dialog { width: min(560px, calc(100% - 24px)); max-height: calc(100% - 24px); border: 1px solid var(--line); border-radius: 15px; padding: 22px; color: var(--ink); }
+  dialog::backdrop { background: #102e2ad0; }
+  dialog footer { margin-top: 14px; }
+  #feedback { color: var(--accent); font-size: 13px; margin-bottom: 7px; }
+  #feedback[data-error="true"] { color: #96380c; }
+  @media (max-width: 780px) {
+    header > div { display: block; }
+    .brand { padding: 13px 0 7px; }
+    .worknav { height: 42px; gap: 16px; }
+    .layout { grid-template-columns: 1fr; }
+    .list { max-height: 275px; }
+    header > div, main { padding-left: 16px; padding-right: 16px; }
+    main { padding-top: 21px; }
+    .heading-row { display: block; }
+    .run-panel { justify-content: flex-start; margin-top: 9px; }
+    .metrics { margin-top: 14px; }
+    .metric { padding: 11px 10px; }
+    .metric strong { font-size: 23px; }
+    input, select, textarea { font-size: 16px; }
+    button:not(.lead) { min-height: 38px; }
+  }
+  @media (max-width: 440px) {
+    .form-grid, dl { grid-template-columns: 1fr; }
+    .section, .panel-head { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+<header><div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span> 贝德莱特海外获客工作台</div>
+  <nav class="worknav" aria-label="工作区">
+    <button type="button" data-view="leads" aria-pressed="true">获客线索</button>
+    <button type="button" data-view="crm" aria-pressed="false">CRM 跟进</button>
+  </nav>
+</div></header>
+<main>
+  <div class="heading-row">
+    <div>
+      <h1 id="workspace-title">候选企业</h1>
+      <p class="intro" id="workspace-intro">查看渠道评分、核对产品证据、审核开发信。</p>
+      <p id="run-status" class="run-status" role="status">Facebook · 不限国家</p>
+    </div>
+    <div id="run-actions" class="row run-panel" aria-label="Facebook 检索">
+      <button class="primary" id="run-search">一键检索</button>
+      <button id="search-options">检索设置</button>
+      <button id="mobile-access" hidden>手机访问</button>
+    </div>
+  </div>
+  <div class="panel metrics" aria-label="工作概况">
+    <div class="metric"><strong data-metric="value"></strong><span data-metric="label"></span></div>
+    <div class="metric"><strong data-metric="value"></strong><span data-metric="label"></span></div>
+    <div class="metric"><strong data-metric="value"></strong><span data-metric="label"></span></div>
+  </div>
+  <div class="row actions">
+    <button id="add">添加企业</button>
+    <button id="import">导入 CSV</button>
+    <button id="export">导出候选清单</button>
+    <button id="samples" aria-pressed="true">显示演示样本</button>
+  </div>
+  <p id="feedback" role="status"></p>
+  <div class="layout">
+    <section class="panel" aria-labelledby="queue-title">
+      <div class="panel-head">
+        <div class="row between"><h3 id="queue-title">企业清单</h3><span class="count" id="count"></span></div>
+        <input id="search" type="search" placeholder="搜索企业、国家、角色或产品" aria-label="搜索企业、国家、角色或产品">
+        <select id="priority-filter" aria-label="筛选渠道优先级"><option value="">全部优先级</option><option value="A">A · 优先核采购</option><option value="B">B · 补查后联系</option><option value="C">C · 观察或配套合作</option><option value="unrated">未评分</option></select>
+        <select id="crm-filter" aria-label="筛选跟进阶段" hidden>
+          <option value="">全部跟进阶段</option><option value="due">今日及逾期待跟进</option>
+        </select>
+      </div>
+      <div id="list" class="list"></div>
+      <details class="keywords" id="keyword-history">
+        <summary>检索词清单与进度</summary>
+        <p class="hint">已查看的 Facebook 搜索词标为已检索。缓冲水箱搜索中发现二手设备和邻近品类，暂未核到适合开发的渠道企业。</p>
+        <ul id="keywords"></ul>
+      </details>
+    </section>
+    <section class="panel" id="detail" aria-label="企业详情"></section>
+  </div>
+</main>
+<dialog id="search-dialog" aria-labelledby="search-title">
+  <h2 id="search-title">检索设置</h2>
+  <div id="offline-setup" hidden>
+    <p class="hint">双击同文件夹的「启动工作台.cmd」以启动联网版。联网版提供一键检索和手机访问。</p>
+    <p class="hint"><a href="http://127.0.0.1:8765/">打开联网工作台</a></p>
+  </div>
+  <form id="provider-form" hidden>
+    <div class="draft-form">
+      <label>Apify 访问令牌<input name="token" type="password" autocomplete="off" required></label>
+      <p class="hint">令牌仅由运行这页的电脑接收，服务重启后可重新填写。检索用量计入你的 Apify 账号。</p>
+      <div><button type="submit">连接 Apify</button></div>
+    </div>
+  </form>
+  <p id="provider-state" class="hint" role="status"></p>
+  <div class="draft-form">
+    <label>每路读取条数<select id="search-limit"><option value="30">30 条 · 快速试跑</option><option selected value="80">80 条 · 常规检索</option><option value="150">150 条 · 扩大检索</option></select></label>
+    <details>
+      <summary>选择关键词</summary>
+      <div class="row"><button id="select-all" type="button">全选</button><button id="clear-all" type="button">清空</button></div>
+      <div id="term-picker" class="term-picker"></div>
+    </details>
+  </div>
+  <footer class="row"><button type="button" data-close>完成</button></footer>
+</dialog>
+<dialog id="mobile-dialog" aria-labelledby="mobile-title">
+  <h2 id="mobile-title">手机访问</h2>
+  <p class="hint">手机与电脑连接同一 Wi‑Fi，打开以下地址。使用期间请保持电脑端工作台运行。</p>
+  <div class="draft-form" id="mobile-details"></div>
+  <footer class="row"><button data-close type="button">关闭</button></footer>
+</dialog>
+<dialog id="add-dialog" aria-labelledby="add-title">
+  <h2 id="add-title">添加候选企业</h2>
+  <form id="add-form">
+    <div class="form-grid">
+      <label>企业名称<input name="name" maxlength="160" required></label>
+      <label>国家或地区<input name="market" maxlength="80"></label>
+      <label>客户角色<input name="role" list="roles" placeholder="待确认"></label>
+      <datalist id="roles"><option>经销商</option><option>进口商</option><option>安装商</option><option>工程商</option><option>海外制造商</option></datalist>
+      <label>官网或域名<input name="website" placeholder="company.example"></label>
+      <label>公开联系方式<input name="contact" placeholder="邮箱、电话或联系页面"></label>
+      <label>来源链接<input name="source" type="url" placeholder="https://…"></label>
+      <label>产品方向<input name="product"></label>
+      <label>命中搜索词<input name="keyword"></label>
+      <label>公开业务邮箱<input name="email" type="email"></label>
+      <label>查阅日期<input name="viewed" type="date"></label>
+      <label class="full">产品证据链接<input name="evidence" type="url" placeholder="https://…"></label>
+      <label class="full">主营业务<input name="business"></label>
+      <label class="full">匹配依据<textarea name="reason" rows="2"></textarea></label>
+      <label class="full">发送前待确认<textarea name="pending" rows="2"></textarea></label>
+      <label>渠道角色（35 分）<input name="channelScore" type="number" min="0" max="35"></label>
+      <label>产品匹配（30 分）<input name="productScore" type="number" min="0" max="30"></label>
+      <label>证据质量（20 分）<input name="evidenceScore" type="number" min="0" max="20"></label>
+      <label>公开联系方式（15 分）<input name="contactScore" type="number" min="0" max="15"></label>
+    </div>
+    <p class="hint" id="add-error" role="status"></p>
+    <footer class="row"><button class="primary" type="submit">保存企业</button><button type="button" data-close>取消</button></footer>
+  </form>
+</dialog>
+<dialog id="import-dialog" aria-labelledby="import-title">
+  <h2 id="import-title">导入 CSV</h2>
+  <form id="import-form">
+    <div class="draft-form">
+      <label>导入类型<select name="kind" id="import-kind"><option value="leads">候选企业</option><option value="update">候选企业并合并旧草稿</option><option value="existing">已有客户</option></select></label>
+      <label>UTF-8 CSV 文件<input name="file" type="file" accept=".csv,text/csv" required></label>
+    </div>
+    <p class="hint" id="import-hint"></p>
+    <p class="hint" id="import-error" role="status"></p>
+    <footer class="row"><button class="primary" type="submit">导入</button><button type="button" id="template">下载示例表头</button><button type="button" data-close>取消</button></footer>
+  </form>
+</dialog>
+<template id="detail-template">
+  <div class="panel-head detail-head">
+    <div class="row between"><h2 data-slot="name"></h2><span class="pill" data-slot="status"></span></div>
+    <div class="row between"><p class="hint" data-slot="market"></p><button type="button" data-action="open-draft">查看邮件草稿</button></div>
+  </div>
+  <div class="section details-section" data-slot="crm-panel" hidden>
+    <div class="row between"><h3>跟进安排</h3><span class="micro" data-slot="archive"></span></div>
+    <form class="form-grid followup-form" data-form="crm">
+      <label>跟进阶段<select name="crmStage" required></select></label>
+      <label>下次跟进日期<input type="date" name="crmNextAt"></label>
+      <label class="full">新增跟进记录<textarea name="crmNote" rows="2" maxlength="3000" placeholder="例如：已发样本目录，下周确认常采型号"></textarea></label>
+      <div class="full"><button class="primary" type="submit">保存跟进</button></div>
+    </form>
+    <div class="followup-log"><h3>跟进记录</h3><p data-slot="notes"></p></div>
+  </div>
+  <div class="section details-section">
+    <div class="row between"><h3>企业资料与判断依据</h3><button type="button" data-action="edit">编辑企业</button></div>
+    <dl>
+      <div class="full score-card"><dt>渠道优先级</dt><dd data-slot="priority"></dd></div>
+      <div><dt>产品方向与搜索词</dt><dd data-slot="product"></dd></div>
+      <div><dt>官网</dt><dd data-slot="website"></dd></div>
+      <div><dt>公开业务邮箱</dt><dd data-slot="email"></dd></div>
+      <div><dt>公开联系方式</dt><dd data-slot="contact"></dd></div>
+      <div><dt>主营业务</dt><dd data-slot="business"></dd></div>
+      <div><dt>来源与查阅日期</dt><dd data-slot="source"></dd></div>
+      <div class="full" data-slot="evidence-wrap" hidden><dt>产品证据</dt><dd data-slot="evidence"></dd></div>
+      <div class="full"><dt>匹配依据</dt><dd data-slot="reason"></dd></div>
+      <div class="full" data-slot="pending-wrap" hidden><dt>发送前待确认</dt><dd data-slot="pending"></dd></div>
+    </dl>
+  </div>
+  <div class="section details-section" data-slot="draft-panel" tabindex="-1">
+    <div class="row between"><h3>开发邮件草稿</h3><button type="button" data-action="generate">生成英文模板草稿</button></div>
+    <p class="hint" data-slot="draft-hint"></p>
+    <div class="draft-form">
+      <label>主题<input data-field="subject" placeholder="在这里编辑邮件主题"></label>
+      <label>正文<textarea data-field="body" rows="7" placeholder="在这里编辑邮件正文"></textarea></label>
+      <div class="row">
+        <button class="primary" type="button" data-action="review">确认并归档</button>
+        <button type="button" data-action="save">保存修改</button>
+        <button type="button" data-action="skip">跳过并归档</button>
+        <button type="button" data-action="open-crm" hidden>查看 CRM</button>
+      </div>
+      <p class="micro" data-slot="review" aria-live="polite"></p>
+    </div>
+  </div>
+</template>
+<script>
+  const $ = (selector) => document.querySelector(selector);
+  const storageKey = 'overseas-leads-pilot-v1';
+  const crmFields = {
+    crmReview: 'CRM 审核结果', crmReviewedAt: 'CRM 审核时间', crmStage: '跟进阶段', crmNextAt: '下次跟进日期', crmNotes: '跟进记录',
+  };
+  const crmStages = ['待联系', '已联系', '已回复', '洽谈中', '已成交', '暂不跟进'];
+  const archiveDecisions = { '草稿已确认': '通过', '线索已通过': '通过', '已跳过': '跳过' };
+  const chinaDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' });
+  const chinaTime = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai', dateStyle: 'short', timeStyle: 'short' });
+  const fields = {
+    name: '企业名称', market: '国家或地区', role: '客户角色', website: '官网',
+    contact: '公开联系方式', source: '来源链接', business: '主营业务', reason: '匹配依据',
+    product: '产品方向', keyword: '命中搜索词', email: '公开业务邮箱', evidence: '产品证据链接', viewed: '查阅日期', pending: '发送前待确认',
+    channelScore: '渠道角色分', productScore: '产品匹配分', evidenceScore: '证据质量分', contactScore: '联系方式分',
+    subject: '邮件主题', body: '邮件正文', review: '草稿审核', ...crmFields,
+  };
+  const facebookBatch = 'facebook-2026-11-23-expanded';
+  const searchTerms = [
+    'solar water heater', 'solar heating', 'water heater', 'solar heater', 'solar water heater system',
+    'evacuated tube Solar Water Heater', 'calentador de agua solar', 'calentadore solares', 'aquecedor de água solar',
+    'Integrated low pressure system', 'Galvanized steel solar water heater', 'compact solar water heater',
+    'stainless steel solar heater', 'flat plate solar collector', 'flat plate solar water heater', 'heatpipe solar collector',
+    'High pressure solar water heater', 'Commercial Solar waterheater', 'Split Storage water tank', 'U pipe solar collector',
+    'Project type solar water heater', 'Pre-heating solar water heater with coil', 'solar water heater accessories',
+    'non pressurized solar water heater', 'Integrated Pressurized Solar Water Heater',
+    'Pressurized Commercial Split Solar Water Heater', 'solar thermosol collector', 'stainless steel buffer tank', 'Water storage tank',
+  ];
+  const searchedTerms = new Set([
+    'solar water heater', 'stainless steel buffer tank', 'Water storage tank',
+    'calentador de agua solar', 'aquecedor de água solar', 'flat plate solar water heater',
+  ]);
+  const scoreDimensions = [
+    { key: 'channelScore', label: '渠道角色', max: 35 },
+    { key: 'productScore', label: '产品匹配', max: 30 },
+    { key: 'evidenceScore', label: '证据质量', max: 20 },
+    { key: 'contactScore', label: '联系方式', max: 15 },
+  ];
+  const priorityTitles = { A: '优先核采购', B: '补查后联系', C: '观察或配套合作' };
+  const facebookLeads = [
+    {
+      name: 'LMD Water Storage Tank Trading', market: '菲律宾 · 布拉干省 Pandi', role: '储水箱经销与安装', product: '304 不锈钢储存水箱', keyword: 'Water storage tank',
+      channelScore: 35, productScore: 30, evidenceScore: 19, contactScore: 10,
+      source: 'https://www.facebook.com/profile.php?id=100092524916028',
+      evidence: 'https://www.facebook.com/permalink.php?story_fbid=pfbid0QTKi7vmtvB5Sj2SS4ggxxVzQQtA2y5DjBLHBwKM5e4AZtSgkvJtetRjFTSVXgLm2l&id=100092524916028',
+      contact: '+63 999 712 4782 · Facebook 商业主页私信',
+      business: '储水箱销售、配送与住宅供水系统安装。',
+      reason: '产品帖列有 304 不锈钢立式及卧式储水箱，公示容量 300–20,000 L。另有 2,000 L 立式及 3,000 L 卧式交付帖。',
+      pending: '主页未见公开业务邮箱。确认采购联系人，以及是否对外采购成品水箱。',
+      subject: 'Stainless steel storage tanks for LMD’s installations',
+      body: 'Hi LMD team,\n\nI saw your recent 2,000 L vertical and 3,000 L horizontal tank deliveries in the Philippines. I’m Wendy with Sunpower in China, and I’d like to see whether our stainless steel water tanks could fit your installation projects.\n\nDo you source complete tanks from external suppliers? If so, which capacity and orientation come up most often? I can send a short specification sheet for the closest match.\n\nBest,\nWendy | Sunpower',
+    },
+    {
+      name: 'Solar Water Heater & Solar Power System', market: '柬埔寨 · 金边', role: '太阳能热水设备销售与服务', product: '家用及商用太阳能热水器', keyword: 'solar water heater',
+      channelScore: 30, productScore: 30, evidenceScore: 19, contactScore: 11,
+      source: 'https://www.facebook.com/bigsolarman',
+      evidence: 'https://www.facebook.com/bigsolarman/posts/pfbid0ZCH16iFiQid3b1DPnbgp1HscbiEYhy1GzL5w3gv6HtvHeci79VNkBPYHjNsB9KsTl',
+      contact: '012 373 003 / 096 644 7447 · Telegram 088 489 7011 · Facebook 商业主页私信',
+      business: '页面展示家用和商用太阳能热水器，含安装现场及售后服务信息。',
+      reason: '置顶产品帖展示 Blue Sky American 太阳能热水器。11 月产品帖列有 150、200、250、300 L 家用配置。',
+      pending: '主页未见公开业务邮箱。品牌归属以及是否直接进口待确认。',
+      subject: 'Solar water heaters for your 150–300 L residential range',
+      body: 'Hello,\n\nI saw the 150–300 L residential solar water heaters featured on your Phnom Penh page. I’m Wendy with Sunpower, a solar water heater manufacturer in China.\n\nAre you open to reviewing another supply option for your residential installations? If you share your most requested capacity and whether it needs to be pressurized, I can send the matching specifications for comparison.\n\nBest,\nWendy | Sunpower',
+    },
+    {
+      name: 'K-Tank Water Storage Tank and Supplies', market: '菲律宾 · 布拉干省（项目地点）', role: '储水箱供应商', product: '卧式储存水箱', keyword: 'Water storage tank',
+      channelScore: 31, productScore: 25, evidenceScore: 17, contactScore: 10,
+      source: 'https://www.facebook.com/profile.php?id=61574743494909',
+      contact: '+63 968 134 5737 · Facebook 商业主页私信',
+      business: '商用与工业设备供应。主页发布水箱销售及配送记录。',
+      reason: '11 月 20 日公开帖称一台 2,000 L 卧式水箱交付到 Pulilan, Bulacan。公开文本里没有确认该款材质。',
+      pending: '主页未见公开业务邮箱。确认经营地址、储水箱材质和外部采购需求。',
+      subject: '2,000 L horizontal water tanks for K-Tank',
+      body: 'Hi K-Tank team,\n\nI saw your post about delivering a 2,000 L horizontal water storage tank to Pulilan. I’m Wendy with Sunpower in China. I’m reaching out to learn whether you source stainless steel tanks for similar installations.\n\nWould your purchasing team be open to comparing a 2,000 L horizontal model? If you can share the material and connection sizes you typically use, I can send the most relevant specifications.\n\nBest,\nWendy | Sunpower',
+    },
+    {
+      name: 'Brother’s Tank – Water Storage Tank 304', market: '菲律宾 · 帕赛市', role: '储水箱制造商 · 合作待确认', product: '304 不锈钢储存水箱', keyword: 'Water storage tank',
+      channelScore: 12, productScore: 29, evidenceScore: 18, contactScore: 14,
+      source: 'https://www.facebook.com/brotherstankph',
+      email: 'aplasca.brostank@gmail.com', contact: '+63 921 846 0831 · Facebook 商业主页私信',
+      business: '主页自述制造不锈钢储水箱，发布过 300 L 立式产品内容。',
+      reason: '企业简介与产品帖均显示业务对口。厂家角色明确，宜先判断互补型号或零部件供货机会。',
+      pending: '邮箱由企业主页公布，投递状态待确认。成品采购意向未知。',
+      subject: 'Complementary tank sizes for Brother’s Tank',
+      body: 'Hi Brother’s Tank team,\n\nI saw that you fabricate stainless steel water storage tanks and introduced a 300 L vertical model. I’m Wendy with Sunpower in China.\n\nDo you ever source complementary tank sizes or components for projects outside your standard range? If so, I’d be happy to compare a specific size or fitting with your team and see whether there is a fit.\n\nBest,\nWendy | Sunpower',
+    },
+    {
+      name: 'Solar Water Heater · Terre Rouge', market: '毛里求斯 · Terre Rouge', role: '太阳能热水器维修与配件服务', product: '太阳能热水器配件', keyword: 'solar water heater',
+      channelScore: 22, productScore: 25, evidenceScore: 15, contactScore: 10,
+      source: 'https://www.facebook.com/profile.php?id=100063504014324',
+      contact: '+230 5945 7709 · 主页帖子列明 WhatsApp',
+      business: '太阳能热水器维修保养，公开帖列出多种规格的硅胶密封圈。',
+      reason: '8 月 6 日公开维修服务帖提到 58、47、20、25 mm 硅胶圈。配件切入的证据比整机销售更明确。',
+      pending: '主页名称通用，注册商号和公开业务邮箱待确认。核对密封圈实际用途与尺寸后再推荐型号。',
+      subject: 'Pièces pour vos interventions sur chauffe-eau solaires',
+      body: 'Bonjour,\n\nJ’ai vu votre publication sur l’entretien de chauffe-eau solaires à Terre Rouge et les joints en silicone que vous proposez. Je suis Wendy de Sunpower, fabricant de chauffe-eau solaires en Chine.\n\nQuelles références de pièces utilisez-vous le plus souvent pour vos dépannages ? Si vous me communiquez un modèle ou les dimensions d’un joint, je pourrai vérifier si nous avons une pièce compatible.\n\nBien cordialement,\nWendy | Sunpower',
+    },
+    {
+      name: 'Solar Water Heater Specialist · Bandar Sunway', market: '马来西亚 · 雪兰莪 Bandar Sunway', role: '太阳能服务商 · 待复核', product: '太阳能热水器及维修配件', keyword: 'solar water heater',
+      channelScore: 18, productScore: 22, evidenceScore: 7, contactScore: 10,
+      source: 'https://www.facebook.com/solarwaterheaterspecialist',
+      contact: '+60 13-252 8727 · Facebook 商业主页私信',
+      business: '主页分类为太阳能服务，列有 Bandar Sunway 地址。',
+      reason: '主页名称、行业分类及业务联络信息相关。可见帖子以 2022–2023 年视频为主，近期活跃度证据有限。',
+      pending: '先确认是否仍在开展太阳能热水器业务。主页未见公开业务邮箱。',
+      subject: 'Solar water heater servicing in Bandar Sunway',
+      body: 'Hello,\n\nI found your solar water heater service page in Bandar Sunway. I’m Wendy with Sunpower, a solar water heater manufacturer in China.\n\nAre you still servicing or installing solar hot water systems in the area? If so, I’d be glad to check whether we can supply the replacement components you use for your most common models.\n\nBest,\nWendy | Sunpower',
+    },
+    {
+      name: '7Sun Distribuidora', market: '危地马拉 · 克萨尔特南戈', role: '太阳能热水器经销商', product: '太阳能热水器', keyword: 'calentador de agua solar',
+      channelScore: 35, productScore: 28, evidenceScore: 12, contactScore: 5,
+      source: 'https://www.facebook.com/profile.php?id=100083350658547', contact: 'Facebook 商业主页私信',
+      business: 'Seven Sun 太阳能热水器分销；主页介绍覆盖全国并提供技术支持与培训。',
+      reason: '主页名称和介绍均指向整机分销，全国覆盖与培训为企业自述。',
+      pending: '公开业务邮箱与当前产品目录待确认。主页所列网站地址不完整。',
+      subject: 'Suministro de calentadores solares para 7Sun',
+      body: 'Hola, equipo de 7Sun:\n\nVi que distribuyen calentadores solares en Guatemala y que ofrecen soporte y capacitación a sus clientes. Soy Wendy, de Sunpower, fabricante de calentadores solares en China.\n\n¿Su equipo evalúa proveedores internacionales para su catálogo? Si me indican el modelo o la capacidad que más venden, les puedo enviar una ficha técnica para comparar.\n\nSaludos,\nWendy | Sunpower',
+    },
+    {
+      name: 'Calentadores Solares CORMAR', market: '墨西哥 · 墨西哥城／哈利斯科州', role: '本地自有品牌 · 配套合作待确认', product: '高低压太阳能热水器 · 真空玻璃管配套', keyword: 'calentador de agua solar',
+      channelScore: 16, productScore: 30, evidenceScore: 19, contactScore: 15,
+      source: 'https://www.facebook.com/profile.php?id=100071457306166', website: 'https://cormar.mx/', evidence: 'https://cormar.mx/',
+      email: 'info@calentadoressolarescormar.com.mx', contact: '官网销售 WhatsApp 378-120-7279 · Facebook 商业主页私信',
+      business: '经营自有品牌太阳能热水器，官网列出不锈钢低压及高压机型。',
+      reason: '官网注明产品在墨西哥制造，玻璃管除外。优先了解玻璃管或其他配套需求。',
+      pending: 'Facebook 标注墨西哥城，官网销售地址在哈利斯科州。确认对接渠道及玻璃管是否由其直接采购。',
+      subject: 'Tubos de repuesto para la línea solar CORMAR',
+      body: 'Hola, equipo de CORMAR:\n\nEn su catálogo vi equipos solares de acero inoxidable de baja y alta presión, y que los tubos de vidrio son una excepción a la fabricación local. Soy Wendy, de Sunpower.\n\n¿Su equipo de compras evalúa alternativas para el suministro de tubos o piezas de repuesto? Si me comparten las medidas de un modelo de referencia, puedo revisar si tenemos un componente compatible.\n\nSaludos,\nWendy | Sunpower',
+    },
+    {
+      name: 'Freecon México', market: '墨西哥', role: '太阳能热水器制造商 · 配套合作待确认', product: '太阳能热水器', keyword: 'calentador de agua solar',
+      channelScore: 10, productScore: 29, evidenceScore: 11, contactScore: 14,
+      source: 'https://www.facebook.com/profile.php?id=100083239453410', email: 'freeconsolar.mx@gmail.com', contact: '+52 55 5867 1858 · Facebook 商业主页私信',
+      business: '主页自述进行太阳能热水器研发与生产。',
+      reason: '品类直接相关，企业明确自主制造。潜在合作重点是配套件或现有品类以外型号。',
+      pending: '确认采购部门、外采品类和目前使用规格。邮件及电话均由主页公开。',
+      subject: 'Componentes para proyectos de calentamiento solar de Freecon',
+      body: 'Hola, equipo de Freecon México:\n\nVi que diseñan y fabrican sus propios calentadores solares. Soy Wendy, de Sunpower, y quería consultar si en algún proyecto buscan un proveedor externo de componentes.\n\n¿Hay una pieza o un formato que les interese comparar? Con una referencia o unas medidas puedo revisar compatibilidad antes de enviarles información.\n\nSaludos,\nWendy | Sunpower',
+    },
+    {
+      name: 'Installar Distribuidora', market: '巴西 · 圣卡塔琳娜州南圣本图', role: '真空管太阳能热水器经销候选', product: '真空管太阳能热水器', keyword: 'aquecedor de água solar',
+      channelScore: 24, productScore: 29, evidenceScore: 7, contactScore: 5,
+      source: 'https://www.facebook.com/installardistribuidora', website: 'https://ecoinstallar.com.br/', contact: 'Facebook 商业主页私信',
+      business: 'Facebook 主页名称标注真空管太阳能热水器；主页账号名为 installardistribuidora。',
+      reason: '产品和潜在经销角色相符。可见视频发布时间较早，主页链接的官网暂未能补核。',
+      pending: '先确认经销业务仍在经营，以及能否提供供应询价的商业邮箱。',
+      subject: 'Aquecedores solares a vácuo para a Installar',
+      body: 'Olá, equipe da Installar,\n\nEncontrei a página de vocês sobre aquecedores solares de água com tubos a vácuo. Sou Wendy, da Sunpower, fabricante de aquecedores solares na China.\n\nVocês ainda distribuem essa linha? Se estiverem avaliando fornecedores, posso enviar a ficha de um modelo na capacidade que vocês mais vendem.\n\nAtenciosamente,\nWendy | Sunpower',
+    },
+    {
+      name: 'Hidrotec Canoinhas', market: '巴西 · 卡诺伊尼亚斯', role: '真空管太阳能热水器服务商 · 渠道待确认', product: '真空管太阳能热水器', keyword: 'aquecedor de água solar',
+      channelScore: 25, productScore: 30, evidenceScore: 11, contactScore: 5,
+      source: 'https://www.facebook.com/profile.php?id=100077071223285', website: 'https://hidrotecsbs.com.br/', contact: 'Facebook 商业主页私信',
+      business: 'Hidrotec Canoinhas 主页简介明确列出真空管太阳能热水器。',
+      reason: '实际产品品类明确，主页链接了 Hidrotec 官网。现有供货渠道和采购规模待确认。',
+      pending: '核清终端安装、零售或批发角色；官网暂未能补核。未见公开业务邮箱。',
+      subject: 'Aquecedores solares a vácuo para a Hidrotec Canoinhas',
+      body: 'Olá, equipe da Hidrotec Canoinhas,\n\nVi que vocês divulgam aquecedores solares a vácuo. Sou Wendy, da Sunpower, fabricante de aquecedores solares na China.\n\nVocês também compram equipamentos ou peças de reposição para revenda ou instalação? Se me disserem qual capacidade ou medida usam com mais frequência, posso verificar a opção mais próxima.\n\nAtenciosamente,\nWendy | Sunpower',
+    },
+    {
+      name: 'Use Sol', market: '巴西 · 圣保罗区号', role: '热水器销售、安装与维修服务商', product: '太阳能热水器及维修配件', keyword: 'aquecedor de água solar',
+      channelScore: 30, productScore: 27, evidenceScore: 13, contactScore: 10,
+      source: 'https://www.facebook.com/profile.php?id=100063848381757', contact: '+55 11 98677-0736 · Facebook 商业主页私信',
+      business: '中央净水过滤及太阳能热水器销售、安装、保养。',
+      reason: '主页简介同时列出销售、安装和维护，整机及备件都有可验证的业务切入点。',
+      pending: '所在城市、常用机型、外采需求及公开业务邮箱待确认。',
+      subject: 'Peças de reposição para instalações da Use Sol',
+      body: 'Olá, equipe da Use Sol,\n\nVi que vocês vendem, instalam e fazem manutenção de aquecedores solares, além de trabalhar com filtros centrais de água. Sou Wendy, da Sunpower.\n\nNas manutenções, quais peças de aquecedores vocês mais precisam repor? Se houver interesse, posso verificar a compatibilidade de uma peça a partir do modelo ou das medidas que vocês usam.\n\nAtenciosamente,\nWendy | Sunpower',
+    },
+    {
+      name: 'Water Storage Tank / Pressure Tank / Water Pump · Binangonan', market: '菲律宾 · 黎刹省 Binangonan', role: '供水系统服务商 · 商号待核', product: '储存水箱及供水承压水箱', keyword: 'Water storage tank',
+      channelScore: 30, productScore: 23, evidenceScore: 11, contactScore: 14,
+      source: 'https://www.facebook.com/profile.php?id=61562603175652', email: 'leadsmarketing2023@gmail.com', contact: '+63 962 253 8996 · Facebook 商业主页私信',
+      business: '主页归类为水处理服务，主页名称同时列出储水箱、压力水箱和水泵。',
+      reason: '由储水箱关键词找到，业务语境是供水系统。选型、材质和压力参数尚无产品帖实证。',
+      pending: '核对正式商号、当前经营型号及用水工况。先确认储水箱和承压水箱分别采购什么规格。',
+      subject: 'Tank specifications for your water supply systems',
+      body: 'Hello,\n\nI found your Binangonan business page listing water storage tanks, pressure tanks and pumps. I’m Wendy with Sunpower in China.\n\nWhich type of tank do you usually source for your water supply installations? If you share a typical capacity, material and working pressure where applicable, I can check whether there’s a suitable model to compare.\n\nBest,\nWendy | Sunpower',
+    },
+    {
+      name: 'S-Tank: Stainless Steel Tanks PH', market: '菲律宾 · 马尼拉都会区加洛坎', role: '本地储水箱制造商 · 配套合作待确认', product: '304 不锈钢立式及卧式储水箱', keyword: 'stainless steel buffer tank',
+      channelScore: 10, productScore: 30, evidenceScore: 20, contactScore: 15,
+      source: 'https://www.facebook.com/STANK1990', website: 'https://s-tank.ph/', evidence: 'https://s-tank.ph/', email: 'info@s-tank.ph', contact: '官网 (632) 8-937-3737 · Facebook 商业主页私信',
+      business: '制造并销售 304 不锈钢储水箱；官网提供 200–20,000 L 立式、400–20,000 L 卧式及定制型号。',
+      reason: '由缓冲水箱关键词带出，实证属于储存水箱。Facebook 与官网都明确自有制造，配套件外采可能性待确认。',
+      pending: '以互补规格或部件为话题。未找到其经营暖通缓冲水箱的证据。',
+      subject: 'Potential tank component supply for S-Tank',
+      body: 'Hi S-Tank team,\n\nI saw the 304 stainless steel vertical and horizontal tanks in your catalogue. Since you manufacture locally, I wanted to ask about specific components or project orders outside your regular range. I’m Wendy with Sunpower in China.\n\nIs there a tank component or specification you sometimes source externally? I can check whether we can match it if you share one example.\n\nBest,\nWendy | Sunpower',
+    },
+    {
+      name: 'Solar City', market: '危地马拉 · San Cristóbal Totonicapán', role: '太阳能热水器商家', product: '太阳能热水器', keyword: 'calentador de agua solar',
+      channelScore: 31, productScore: 29, evidenceScore: 17, contactScore: 11,
+      source: 'https://www.facebook.com/profile.php?id=61550245852805', website: 'https://solarcitygt.com/', evidence: 'https://solarcitygt.com/', contact: '+502 5956 3976 · 官网联系页 · Facebook 商业主页私信',
+      business: 'Facebook 简介明确销售太阳能热水器，关联官网设有热水器产品及服务栏目。',
+      reason: '主页和链接官网均可查到产品线，具备明确业务电话。有希望从供货比选切入。',
+      pending: '核实号码是否可转采购、是否直接进口，以及常卖容量。暂未核到公开业务邮箱。',
+      subject: 'Opción de suministro para los calentadores de Solar City',
+      body: 'Hola, equipo de Solar City:\n\nVi que venden calentadores solares y que su web tiene una sección dedicada a estos equipos. Soy Wendy, de Sunpower, fabricante de calentadores solares en China.\n\n¿Están evaluando nuevos proveedores para esta línea? Si me indican la capacidad que más venden en Guatemala y si trabajan con equipos presurizados, puedo enviarles una ficha concreta para comparar.\n\nSaludos,\nWendy | Sunpower',
+    },
+    {
+      name: 'Sunbird Renewable Energy', market: '斯里兰卡 · 内贡博', role: '自有品牌制造、安装和展厅网络 · 配套合作', product: '平板、承压与非承压真空管、分体热水系统', keyword: 'flat plate solar water heater',
+      channelScore: 14, productScore: 30, evidenceScore: 20, contactScore: 15,
+      source: 'https://www.facebook.com/sunbird.jfa', website: 'https://www.sunbird.lk/', evidence: 'https://www.sunbird.lk/hotwater/', email: 'sunbird@jfalanka.com', contact: '+94 77 716 5165 · 官网联系页',
+      business: '官网列平板 FTP、真空管 VTP/VTN 和分体 CSP 等系列，也列明自有工厂及安装服务。',
+      reason: '产品和项目资料完整，但官网明确自产，整机经销机会弱于配套件或互补规格合作。',
+      pending: '核实是否有外采集热器部件或非标配套件需求。对方官网以水质、压力等条件选型，应询问工况。',
+      subject: 'A component supply question for Sunbird’s solar hot water range',
+      body: 'Hi Sunbird team,\n\nI saw your FTP flat-plate and VTP pressure-system ranges and that you manufacture and install your systems locally. I’m Wendy with Sunpower in China.\n\nDo you ever look outside your factory for a collector component or a special configuration? If you have a particular part or specification in mind, I can check whether it makes sense to compare.\n\nBest,\nWendy | Sunpower',
+    },
+    {
+      name: 'Solar Cobra Water Heaters', market: '国家待确认', role: '太阳能热水器分销与安装商', product: '住宅及商用太阳能热水器', keyword: 'flat plate solar water heater',
+      channelScore: 34, productScore: 24, evidenceScore: 9, contactScore: 5,
+      source: 'https://www.facebook.com/profile.php?id=100069092870378', website: 'http://www.solarcobra.org/', contact: 'Facebook 商业主页私信',
+      business: '主页介绍称分销及安装住宅和商用太阳能热水器。',
+      reason: '渠道角色明确，但具体机型、经营国家以及公开邮箱暂无足够证据。平板式是发现词，实际机型待确认。',
+      pending: '先确认服务区域、页面是否活跃、公开业务邮箱和采购角色。关联官网暂未能补核。',
+      subject: 'Solar hot water equipment for Solar Cobra installations',
+      body: 'Hi Solar Cobra team,\n\nYour page mentions that you distribute and install solar water heaters for residential and commercial sites. I’m Wendy with Sunpower, a solar water heater manufacturer in China.\n\nWhich system types and capacities are most common on your projects today? If you are open to comparing a supply option, I can send the specification for one relevant model.\n\nBest,\nWendy | Sunpower',
+    },
+  ];
+  const demo = [
+    { name: 'Atlas Bay Solar', market: '市场 A', role: '经销商', website: 'https://atlas-bay.example', contact: 'sales@atlas-bay.example', source: 'https://atlas-bay.example/products', business: '分销住宅用太阳能热水设备', reason: '演示依据：产品页列出了两款家用太阳能热水器。' },
+    { name: 'Daybreak Heat Systems', market: '市场 A', role: '安装商', website: 'https://daybreak-heat.example', source: 'https://daybreak-heat.example/projects', business: '为酒店安装热水系统', reason: '演示依据：案例页展示了酒店集中热水系统。' },
+    { name: 'Meridian Thermal Supply', market: '市场 A', role: '进口商', website: 'https://meridian-thermal.example', contact: 'info@meridian-thermal.example', source: 'https://meridian-thermal.example/about', business: '进口并供应热水设备', reason: '演示依据：公司介绍说明其经营进口热水设备。' },
+  ];
+  function makeLead(values) {
+    const lead = { ...Object.fromEntries(Object.keys(fields).map((key) => [key, String(values[key] ?? '').trim()])), sample: values.sample === true };
+    if (!lead.crmReview && Object.hasOwn(archiveDecisions, lead.review)) lead.crmReview = archiveDecisions[lead.review];
+    if (lead.crmReview && !crmStages.includes(lead.crmStage)) lead.crmStage = defaultCrmStage(lead.crmReview);
+    return lead;
+  }
+  function initialState() {
+    return addFacebookBatch({ leads: demo.map((row) => makeLead({ ...row, sample: true })), existing: [] });
+  }
+  function addFacebookBatch(saved) {
+    if (saved.batch === facebookBatch) return saved;
+    const seedBySource = new Map(facebookLeads.map((row) => [row.source, row]));
+    const leads = saved.leads.map((record) => {
+      const lead = makeLead(record);
+      const seed = seedBySource.get(lead.source);
+      if (!seed) return lead;
+      seedBySource.delete(lead.source);
+      for (const { key } of scoreDimensions) {
+        if (lead[key] === '') lead[key] = String(seed[key]);
+      }
+      return lead;
+    });
+    leads.push(...Array.from(seedBySource.values(), (row) => makeLead({ ...row, viewed: '2026-11-23' })));
+    return { ...saved, leads, batch: facebookBatch };
+  }
+  function readState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (Array.isArray(saved?.leads) && Array.isArray(saved?.existing)) {
+        const workspace = addFacebookBatch(saved);
+        workspace.leads = workspace.leads.map(makeLead);
+        return workspace;
+      }
+    } catch { /* A fresh session is still usable. */ }
+    return initialState();
+  }
+  let state = readState();
+  let selected = state.leads.find((lead) => !lead.sample);
+  let dirty = false;
+  let crmDirty = false;
+  let activeView = 'leads';
+  let hideSamples = true;
+  let editing = null;
+  const profileKeys = Object.keys(fields).filter((key) => !['subject', 'body', 'review'].includes(key) && !Object.hasOwn(crmFields, key));
+  const online = location.protocol === 'http:' || location.protocol === 'https:';
+  let shared = null;
+  let writeQueue = Promise.resolve();
+  let syncBlocked = false;
+  let config = null;
+  let watching = false;
+  let requestPending = false;
+
+  async function api(path, method = 'GET', data) {
+    const response = await fetch(`/api/${path}`, {
+      method,
+      headers: data === undefined ? undefined : { 'Content-Type': 'application/json' },
+      body: data === undefined ? undefined : JSON.stringify(data),
+      cache: 'no-store',
+    });
+    const result = await response.json();
+    if (!response.ok) throw Object.assign(new Error(result.error || '工作台请求未完成。'), { status: response.status });
+    return result;
+  }
+  function apiState(remote) {
+    const previous = selected;
+    state = remote.workspace;
+    state.leads = state.leads.map(makeLead);
+    const available = currentLeads();
+    selected = available.find((lead) => previous && lead.name === previous.name && lead.source === previous.source) || available[0];
+    render();
+  }
+  function appendSearchResults(older, newer) {
+    return older && newer && newer.leads.length >= older.leads.length && JSON.stringify(older.existing) === JSON.stringify(newer.existing)
+      && older.leads.every((lead, i) => JSON.stringify(lead) === JSON.stringify(newer.leads[i]));
+  }
+  async function saveShared() {
+    if (!shared || syncBlocked) throw new Error('共享数据未同步。本页仍可导出修改。');
+    try {
+      const workspace = JSON.parse(JSON.stringify(state));
+      const { revision } = await api('state', 'PUT', { revision: shared.revision, workspace });
+      shared = { revision, workspace };
+    } catch (error) {
+      if (error.status !== 409) throw error;
+      const remote = await api('state');
+      if (!appendSearchResults(shared.workspace, remote.workspace)) {
+        syncBlocked = true;
+        throw error;
+      }
+      const added = remote.workspace.leads.slice(shared.workspace.leads.length).map(makeLead);
+      state.leads.push(...added.filter((lead) => !state.leads.some((current) => current.source === lead.source)));
+      shared = remote;
+      const workspace = JSON.parse(JSON.stringify(state));
+      const { revision } = await api('state', 'PUT', { revision: shared.revision, workspace });
+      shared = { revision, workspace };
+      renderList();
+    }
+  }
+
+  function tell(message, error = false) {
+    const banner = $('#feedback');
+    banner.textContent = message;
+    banner.dataset.error = error;
+  }
+  function persist(message) {
+    if (online) {
+      writeQueue = writeQueue.then(saveShared).then(() => tell(message)).catch((error) => tell(error.message, true));
+      return;
+    }
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+      tell(message);
+    } catch {
+      tell(`${message} 当前浏览器无法写入本地存储，请在关闭页面前导出。`, true);
+    }
+  }
+  function linkFor(value) {
+    if (!value) return null;
+    try {
+      const url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(value) ? value : `https://${value}`);
+      return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password && url.hostname.includes('.') ? url : null;
+    } catch { return null; }
+  }
+  function domain(website) {
+    return linkFor(website)?.hostname.toLowerCase().replace(/^www\./, '').replace(/\.$/, '') || '';
+  }
+  function nameKey(name) {
+    return name.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
+  }
+  function matches(a, b) {
+    const aDomain = domain(a.website);
+    const bDomain = domain(b.website);
+    if (aDomain && bDomain) return aDomain === bDomain;
+    if (a.market && b.market && nameKey(a.market) !== nameKey(b.market)) return false;
+    return Boolean(a.name && b.name && nameKey(a.name) === nameKey(b.name));
+  }
+  function existingMatch(lead) {
+    return state.existing.some((customer) => matches(lead, customer));
+  }
+  function status(lead) {
+    if (existingMatch(lead)) return '疑似已有客户';
+    if (!(lead.contact || lead.email) || !linkFor(lead.source) || !lead.reason || !lead.role || lead.role === '待确认' || lead.role.includes('待复核')) return '资料待确认';
+    return '待人工核验';
+  }
+  function channelPriority(lead) {
+    const scores = scoreDimensions.map(({ key }) => lead[key] === '' ? NaN : Number(lead[key]));
+    if (scores.some((value, i) => !Number.isInteger(value) || value < 0 || value > scoreDimensions[i].max)) return null;
+    const total = scores.reduce((sum, value) => sum + value, 0);
+    const [channel, , evidence] = scores;
+    const level = total >= 80 && channel >= 25 && evidence >= 12 ? 'A' : total >= 60 && channel >= 22 ? 'B' : 'C';
+    return { scores, total, level };
+  }
+  function defaultCrmStage(decision) { return decision === '跳过' ? '暂不跟进' : '待联系'; }
+  function isArchived(lead) { return Boolean(lead.crmReview); }
+  function needsFollowup(lead, today) {
+    return Boolean(lead.crmNextAt && lead.crmNextAt <= today && !['已成交', '暂不跟进'].includes(lead.crmStage));
+  }
+  function currentLeads() {
+    return state.leads.filter((lead) => {
+      if (activeView === 'crm') return isArchived(lead) && !lead.sample;
+      return !hideSamples || !lead.sample;
+    });
+  }
+  function updateWorkspaceView() {
+    const crm = activeView === 'crm';
+    for (const button of document.querySelectorAll('[data-view]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.view === activeView));
+    }
+    $('#workspace-title').textContent = crm ? '客户跟进' : '候选企业';
+    $('#workspace-intro').textContent = crm ? '跟进已审核企业，记录沟通和下一步安排。' : '查看渠道评分、核对产品证据、审核开发信。';
+    $('#queue-title').textContent = crm ? '已归档企业' : '企业清单';
+    $('#export').textContent = crm ? '导出 CRM' : '导出候选清单';
+    for (const id of ['run-actions', 'run-status', 'keyword-history', 'priority-filter', 'add', 'import', 'samples']) $(`#${id}`).hidden = crm;
+    $('#crm-filter').hidden = !crm;
+  }
+  function updateMetrics() {
+    const leads = state.leads.filter((lead) => !lead.sample);
+    const archived = leads.filter(isArchived);
+    const pending = leads.filter((lead) => !isArchived(lead));
+    const today = chinaDate.format(new Date());
+    const totals = activeView === 'crm' ? [
+      ['已归档', archived.length],
+      ['今日及逾期待跟进', archived.filter((lead) => needsFollowup(lead, today)).length],
+      ['已回复及洽谈中', archived.filter((lead) => ['已回复', '洽谈中'].includes(lead.crmStage)).length],
+    ] : [
+      ['候选企业', leads.length],
+      ['A 级待审核', pending.filter((lead) => channelPriority(lead)?.level === 'A').length],
+      ['已归档', archived.length],
+    ];
+    const metrics = document.querySelectorAll('.metric');
+    totals.forEach(([label, value], index) => {
+      metrics[index].querySelector('[data-metric="label"]').textContent = label;
+      metrics[index].querySelector('[data-metric="value"]').textContent = value;
+    });
+  }
+  function openWorkspace(view, lead = null) {
+    saveDetailChanges();
+    activeView = view;
+    const available = currentLeads();
+    selected = available.includes(lead) ? lead : available.includes(selected) ? selected : available[0];
+    $('#search').value = '';
+    $('#crm-filter').value = '';
+    $('#priority-filter').value = '';
+    updateWorkspaceView();
+    render();
+    window.scrollTo(0, 0);
+  }
+  function filtered() {
+    const query = $('#search').value.trim().toLowerCase();
+    const filterLevel = $('#priority-filter').value;
+    const stage = $('#crm-filter').value;
+    const today = chinaDate.format(new Date());
+    const crm = activeView === 'crm';
+    const results = currentLeads().map((lead) => ({ lead, priority: channelPriority(lead), due: needsFollowup(lead, today) }))
+      .filter(({ lead, priority, due }) => (crm ? (!stage || (stage === 'due' ? due : lead.crmStage === stage)) : (!filterLevel || (priority?.level || 'unrated') === filterLevel))
+        && [lead.name, lead.market, lead.role, lead.product, lead.keyword, lead.crmStage, status(lead)].some((value) => value.toLowerCase().includes(query)));
+    return results.sort((a, b) => {
+      if (crm) {
+        if (a.due !== b.due) return Number(b.due) - Number(a.due);
+        const dateOrder = (a.lead.crmNextAt || '9999-12-31').localeCompare(b.lead.crmNextAt || '9999-12-31');
+        if (dateOrder) return dateOrder;
+      }
+      return (a.priority?.level || 'Z').localeCompare(b.priority?.level || 'Z') || (b.priority?.total || 0) - (a.priority?.total || 0);
+    });
+  }
+  function renderList() {
+    const list = $('#list');
+    const crm = activeView === 'crm';
+    const results = filtered();
+    updateMetrics();
+    $('#count').textContent = `${results.length} 家`;
+    $('#export').disabled = !currentLeads().length;
+    list.replaceChildren();
+    if (!results.length) {
+      const empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = crm && !currentLeads().length ? '审核线索后，企业会自动出现在这里。' : '没有匹配的企业';
+      list.append(empty);
+    }
+    for (const { lead, priority, due } of results) {
+      const button = document.createElement('button');
+      button.className = 'lead';
+      if (lead === selected) button.setAttribute('aria-current', 'true');
+      const name = document.createElement('strong');
+      name.textContent = lead.name;
+      const row = document.createElement('span');
+      row.className = 'lead-title';
+      const caption = document.createElement('span');
+      caption.className = 'micro';
+      const context = crm ? (lead.crmNextAt ? `跟进 ${lead.crmNextAt}` : '') : isArchived(lead) && !lead.sample ? '已归档' : '';
+      caption.textContent = [lead.market, lead.product || lead.role, context, lead.sample ? '虚构样本' : ''].filter(Boolean).join(' · ');
+      const badge = document.createElement('span');
+      badge.className = `pill${due && crm || !priority && !crm && status(lead) !== '待人工核验' ? ' warn' : ''}`;
+      if (priority && !crm) badge.dataset.level = priority.level;
+      badge.textContent = crm ? (due ? '待跟进' : lead.crmStage) : priority ? `${priority.level} · ${priority.total} 分` : status(lead);
+      row.append(name, badge);
+      button.append(row, caption);
+      button.addEventListener('click', () => {
+        if (selected !== lead) {
+          saveDetailChanges();
+          selected = lead;
+          render();
+        }
+        if (matchMedia('(max-width: 780px)').matches) $('#detail').scrollIntoView({ block: 'start' });
+        else list.querySelector('[aria-current="true"]')?.focus();
+      });
+      list.append(button);
+    }
+  }
+  function setLink(element, value, label = value) {
+    const url = linkFor(value);
+    if (!url) { element.textContent = value || '待确认'; return; }
+    const link = document.createElement('a');
+    link.href = url.href;
+    link.textContent = label;
+    if (label !== value) link.title = value;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    element.append(link);
+  }
+  function reviewedDate(lead) {
+    const date = new Date(lead.crmReviewedAt);
+    return lead.crmReviewedAt && !Number.isNaN(date.getTime()) ? chinaTime.format(date) : '';
+  }
+  function updateReviewLabel() {
+    const label = $('#detail [data-slot="review"]');
+    label.textContent = [selected.review || '草稿待确认', isArchived(selected) && !selected.sample ? '已归档到 CRM' : ''].filter(Boolean).join(' · ');
+  }
+  function archiveDecision(result) {
+    saveDetailChanges(false);
+    selected.review = result;
+    selected.crmReview = archiveDecisions[result];
+    selected.crmReviewedAt = new Date().toISOString();
+    if (!selected.crmStage) selected.crmStage = defaultCrmStage(selected.crmReview);
+    const action = selected.crmReview === '通过' ? '审核已通过' : '已跳过';
+    persist(selected.sample ? `${action}（演示样本）。` : `${action}，已归档到 CRM。`);
+    render();
+  }
+  function saveFollowup(show = false, store = true) {
+    if (!selected || (!crmDirty && !show)) return false;
+    const form = $('#detail [data-form="crm"]');
+    if (!form || form.closest('[hidden]')) return false;
+    const values = new FormData(form);
+    const stage = values.get('crmStage');
+    if (!crmStages.includes(stage)) return false;
+    selected.crmStage = stage;
+    selected.crmNextAt = values.get('crmNextAt');
+    const note = String(values.get('crmNote') || '').trim();
+    if (note) {
+      const entry = `${chinaTime.format(new Date())} · ${note}`;
+      selected.crmNotes = [entry, selected.crmNotes].filter(Boolean).join('\n\n');
+      form.elements.namedItem('crmNote').value = '';
+    }
+    crmDirty = false;
+    $('#detail [data-slot="status"]').textContent = selected.crmStage;
+    $('#detail [data-slot="notes"]').textContent = selected.crmNotes || '暂无跟进记录。';
+    renderList();
+    if (store) persist('已保存跟进。');
+    return true;
+  }
+  function saveDetailChanges(store = true) {
+    const draftSaved = saveDraft(false, false);
+    const followupSaved = saveFollowup(false, false);
+    if (store && (draftSaved || followupSaved)) persist('已保存当前修改。');
+  }
+  function renderDetail() {
+    const detail = $('#detail');
+    detail.replaceChildren();
+    if (!selected) {
+      const empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = activeView === 'crm' ? '暂无已归档企业。' : '添加或导入企业后查看详情。';
+      detail.append(empty);
+      return;
+    }
+    detail.append($('#detail-template').content.cloneNode(true));
+    detail.querySelector('[data-action="edit"]').addEventListener('click', () => {
+      saveDetailChanges();
+      openEditor(selected);
+    });
+    const slot = (key) => detail.querySelector(`[data-slot="${key}"]`);
+    const input = (key) => detail.querySelector(`[data-field="${key}"]`);
+    detail.querySelector('[data-action="open-draft"]').addEventListener('click', () => {
+      slot('draft-panel').scrollIntoView({ block: 'start' });
+      slot('draft-panel').focus({ preventScroll: true });
+    });
+    slot('name').textContent = selected.name;
+    const crm = activeView === 'crm';
+    const visibleArchive = isArchived(selected) && !selected.sample;
+    slot('status').textContent = crm ? selected.crmStage : visibleArchive ? '已归档' : status(selected);
+    slot('status').classList.toggle('warn', !visibleArchive && status(selected) !== '待人工核验');
+    slot('market').textContent = [selected.market || '市场待确认', selected.role || '角色待确认', selected.sample ? '虚构样本' : ''].filter(Boolean).join(' · ');
+    if (crm) {
+      slot('crm-panel').hidden = false;
+      slot('archive').textContent = [`最新审核 ${selected.crmReview}`, reviewedDate(selected)].filter(Boolean).join(' · ');
+      slot('notes').textContent = selected.crmNotes || '暂无跟进记录。';
+      const followup = detail.querySelector('[data-form="crm"]');
+      for (const stage of crmStages) followup.elements.namedItem('crmStage').add(new Option(stage, stage));
+      followup.elements.namedItem('crmStage').value = selected.crmStage;
+      followup.elements.namedItem('crmNextAt').value = selected.crmNextAt;
+      followup.addEventListener('input', () => { crmDirty = true; });
+      followup.addEventListener('change', () => { crmDirty = true; });
+      followup.addEventListener('submit', (event) => { event.preventDefault(); saveFollowup(true); });
+    }
+    const priority = channelPriority(selected);
+    if (priority) {
+      const breakdown = scoreDimensions.map(({ label, max }, i) => `${label} ${priority.scores[i]}/${max}`).join(' · ');
+      slot('priority').textContent = `${priority.level} · ${priorityTitles[priority.level]} · ${priority.total}/100\n${breakdown}`;
+    } else {
+      slot('priority').textContent = '未评分';
+    }
+    for (const key of ['contact', 'email', 'business', 'reason', 'pending']) slot(key).textContent = selected[key] || '待确认';
+    slot('product').textContent = [selected.product, selected.keyword].filter(Boolean).join('\n') || '待确认';
+    setLink(slot('website'), selected.website, domain(selected.website) || selected.website);
+    const sourceDomain = domain(selected.source);
+    const facebookSource = sourceDomain === 'facebook.com' || sourceDomain.endsWith('.facebook.com');
+    setLink(slot('source'), selected.source, facebookSource ? '打开 Facebook 来源' : sourceDomain || selected.source);
+    if (selected.viewed) slot('source').append(`\n查阅 ${selected.viewed}`);
+    if (selected.evidence) {
+      slot('evidence-wrap').hidden = false;
+      setLink(slot('evidence'), selected.evidence, '打开产品证据');
+    }
+    slot('pending-wrap').hidden = !selected.pending;
+    const duplicate = existingMatch(selected);
+    const generate = detail.querySelector('[data-action="generate"]');
+    generate.disabled = duplicate || !selected.reason || !linkFor(selected.source);
+    slot('draft-hint').textContent = duplicate ? '名称或域名与已有客户名单中的记录匹配，请先确认现有关系。' : '审核后自动归档到 CRM。对外联系使用你的业务邮箱。';
+    if (generate.disabled && !duplicate && !selected.body) slot('draft-hint').textContent = '补充来源链接和匹配依据后可使用模板，也可手动写草稿。';
+    input('subject').value = selected.subject;
+    input('body').value = selected.body;
+    updateReviewLabel();
+    const openCrm = detail.querySelector('[data-action="open-crm"]');
+    openCrm.hidden = crm || !visibleArchive;
+    openCrm.addEventListener('click', () => openWorkspace('crm', selected));
+    for (const key of ['subject', 'body']) input(key).addEventListener('input', () => { dirty = true; });
+    generate.addEventListener('click', () => {
+      if ((input('body').value || input('subject').value) && !window.confirm('用新的模板草稿覆盖当前主题和正文？')) return;
+      const topic = selected.keyword || '[Product]';
+      input('subject').value = `Supply inquiry: ${topic}`;
+      input('body').value = `Hello ${selected.name} team,\n\n[Add one relevant detail from the company’s source.] I’m reaching out to ask whether you source ${topic} from external suppliers.\n\nIf you’re open to another source, which specifications would be most useful to compare?\n\nBest regards,\n[Name]\n[Company]`;
+      dirty = true;
+      saveDraft();
+    });
+    detail.querySelector('[data-action="save"]').addEventListener('click', () => saveDraft(true));
+    detail.querySelector('[data-action="review"]').addEventListener('click', () => {
+      const hasDraft = Boolean(input('subject').value.trim() && input('body').value.trim());
+      archiveDecision(hasDraft ? '草稿已确认' : '线索已通过');
+    });
+    detail.querySelector('[data-action="skip"]').addEventListener('click', () => archiveDecision('已跳过'));
+  }
+  function saveDraft(show = false, store = true) {
+    if (!selected || (!dirty && !show)) return false;
+    const detail = $('#detail');
+    const subject = detail.querySelector('[data-field="subject"]').value;
+    const body = detail.querySelector('[data-field="body"]').value;
+    if (subject !== selected.subject || body !== selected.body) selected.review = '';
+    selected.subject = subject;
+    selected.body = body;
+    dirty = false;
+    updateReviewLabel();
+    renderList();
+    if (store) persist('已保存草稿。');
+    return true;
+  }
+  function render() { renderList(); renderDetail(); }
+
+  function downloadCsv(filename, rows) {
+    const escaped = rows.map((row) => row.map((value) => {
+      const cell = String(value ?? '');
+      const safe = /^[\s\u0000-\u001f]*[=+@-]/.test(cell) || /^[\t\r\n]/.test(cell) ? `'${cell}` : cell;
+      return `"${safe.replaceAll('"', '""')}"`;
+    }).join(',')).join('\r\n');
+    const address = URL.createObjectURL(new Blob(['\uFEFF', escaped], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = address;
+    link.download = filename;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(address), 1000);
+  }
+  function parseCsv(contents) {
+    const text = contents.replace(/^\uFEFF/, '');
+    const rows = [];
+    let row = [], cell = '', quoted = false, closed = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (quoted) {
+        if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+        else if (ch === '"') { quoted = false; closed = true; }
+        else cell += ch;
+      } else if (ch === ',' || ch === '\n' || ch === '\r') {
+        row.push(cell);
+        cell = '';
+        closed = false;
+        if (ch === ',') continue;
+        if (ch === '\r' && text[i + 1] === '\n') i++;
+        rows.push(row);
+        row = [];
+      } else if (ch === '"' && !cell && !closed) quoted = true;
+      else if (closed || ch === '"') throw new Error('CSV 引号格式有误。');
+      else cell += ch;
+    }
+    if (quoted) throw new Error('CSV 中有未闭合的引号。');
+    row.push(cell);
+    rows.push(row);
+    return rows.filter((cells) => cells.some((value) => value.trim()));
+  }
+  function importRows(contents, kind) {
+    const [header, ...rows] = parseCsv(contents);
+    if (!header || !rows.length) throw new Error('CSV 暂无数据行。');
+    const headers = header.map((item) => item.trim());
+    const keys = Object.keys(fields);
+    const indexOf = (key) => headers.findIndex((label) => label === fields[key] || label.toLowerCase() === key);
+    const indexes = Object.fromEntries(keys.map((key) => [key, indexOf(key)]));
+    const sampleIndex = headers.indexOf('虚构样本');
+    const existing = kind === 'existing';
+    const update = kind === 'update';
+    if (indexes.name < 0 && (!existing || indexes.website < 0)) throw new Error(existing ? '已有客户 CSV 需包含「企业名称」或「官网」列。' : '候选企业 CSV 需包含「企业名称」列。');
+    if (rows.some((row) => row.length !== header.length)) throw new Error('CSV 数据行与表头列数不一致。');
+    const list = existing ? state.existing : state.leads;
+    let added = 0;
+    let updated = 0;
+    let skipped = 0;
+    for (const row of rows) {
+      const values = Object.fromEntries(keys.map((key) => [key, row[indexes[key]]]));
+      const lead = makeLead({ ...values, sample: row[sampleIndex] === '是' });
+      if (existing ? !lead.name && !domain(lead.website) : !lead.name) { skipped++; continue; }
+      const sameSource = !existing && lead.source ? list.find((item) => item.source === lead.source) : null;
+      const duplicate = sameSource || list.find((item) => matches(item, lead));
+      if (duplicate) {
+        if (update && sameSource && (lead.subject || lead.body || isArchived(lead))) {
+          if (lead.subject || lead.body) for (const key of ['subject', 'body', 'review']) duplicate[key] = lead[key];
+          if (!isArchived(duplicate) && isArchived(lead)) {
+            for (const key of Object.keys(crmFields)) duplicate[key] = lead[key];
+          }
+          updated++;
+        } else skipped++;
+        continue;
+      }
+      list.push(existing ? { name: lead.name, website: lead.website } : lead);
+      if (!existing && (!hideSamples || !lead.sample) && (!added || !selected)) selected = lead;
+      added++;
+    }
+    return { added, updated, skipped };
+  }
+
+  $('#search').addEventListener('input', renderList);
+  $('#priority-filter').addEventListener('change', renderList);
+  $('#crm-filter').addEventListener('change', renderList);
+  for (const stage of crmStages) $('#crm-filter').add(new Option(stage, stage));
+  for (const button of document.querySelectorAll('[data-view]')) {
+    button.addEventListener('click', () => { if (activeView !== button.dataset.view) openWorkspace(button.dataset.view); });
+  }
+  function openEditor(lead = null) {
+    editing = lead;
+    const form = $('#add-form');
+    form.reset();
+    $('#add-error').textContent = '';
+    $('#add-title').textContent = lead ? '编辑候选企业' : '添加候选企业';
+    if (lead) for (const key of profileKeys) form.elements.namedItem(key).value = lead[key];
+    $('#add-dialog').showModal();
+  }
+  $('#add').addEventListener('click', () => openEditor());
+  $('#add-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const lead = makeLead(Object.fromEntries(new FormData(event.currentTarget)));
+    if (!lead.name) { event.currentTarget.elements.namedItem('name').focus(); return; }
+    const duplicate = state.leads.find((item) => item !== editing && matches(item, lead));
+    if (duplicate) {
+      $('#add-error').textContent = `已有匹配的候选企业 ${duplicate.name}，请核对名称和官网。`;
+      return;
+    }
+    saveDraft();
+    if (editing) {
+      if (profileKeys.some((key) => editing[key] !== lead[key])) editing.review = '';
+      for (const key of profileKeys) editing[key] = lead[key];
+      selected = editing;
+    } else {
+      state.leads.push(lead);
+      selected = lead;
+    }
+    persist(editing ? '已保存企业资料。' : '已添加候选企业。');
+    $('#add-dialog').close();
+    $('#search').value = '';
+    $('#priority-filter').value = '';
+    render();
+  });
+  const importDialog = $('#import-dialog');
+  function updateImportHint() {
+    const hints = {
+      leads: '候选企业需填写企业名称。其余列可参照下载的表头。',
+      update: '按来源链接合并旧草稿和审核状态，也可补入尚无归档的记录。已有 CRM 跟进保留。',
+      existing: '已有客户至少填写企业名称或官网域名中的一项。',
+    };
+    $('#import-hint').textContent = hints[$('#import-kind').value];
+  }
+  $('#import').addEventListener('click', () => {
+    $('#import-form').reset();
+    $('#import-error').textContent = '';
+    updateImportHint();
+    importDialog.showModal();
+  });
+  $('#import-kind').addEventListener('change', updateImportHint);
+  $('#template').addEventListener('click', () => {
+    const headers = $('#import-kind').value === 'existing' ? [fields.name, fields.website] : Object.values(fields);
+    downloadCsv('导入表头.csv', [headers]);
+  });
+  $('#import-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const file = data.get('file');
+    const button = form.querySelector('[type="submit"]');
+    $('#import-error').textContent = '';
+    button.disabled = true;
+    try {
+      if (file.size > 2 * 1024 * 1024) throw new Error('原型暂支持 2 MB 以内的 CSV。');
+      const contents = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
+      saveDraft();
+      const { added, updated, skipped } = importRows(contents, data.get('kind'));
+      persist(`新增 ${added} 家，合并草稿 ${updated} 家，跳过 ${skipped} 家。`);
+      $('#search').value = '';
+      $('#priority-filter').value = '';
+      importDialog.close();
+      render();
+    } catch (error) {
+      $('#import-error').textContent = error instanceof TypeError ? '请将表格另存为 UTF-8 CSV 后重试。' : error.message;
+    } finally { button.disabled = false; }
+  });
+  for (const button of document.querySelectorAll('[data-close]')) {
+    button.addEventListener('click', () => button.closest('dialog').close());
+  }
+  $('#samples').addEventListener('click', () => {
+    saveDraft();
+    hideSamples = !hideSamples;
+    $('#samples').setAttribute('aria-pressed', String(hideSamples));
+    $('#samples').textContent = hideSamples ? '显示演示样本' : '隐藏演示样本';
+    if (!selected || (hideSamples && selected.sample)) selected = state.leads.find((lead) => !hideSamples || !lead.sample);
+    render();
+  });
+  $('#export').addEventListener('click', () => {
+    saveDetailChanges();
+    const available = currentLeads();
+    const real = available.filter((lead) => !lead.sample);
+    const rows = real.length ? real : available;
+    const filename = activeView === 'crm' ? 'CRM跟进记录.csv' : real.length ? '候选企业.csv' : '候选企业_演示.csv';
+    downloadCsv(filename, [
+      [...Object.values(fields), '渠道优先级', '总分', '核验提示', '虚构样本'],
+      ...rows.map((lead) => {
+        const priority = channelPriority(lead);
+        return [...Object.keys(fields).map((key) => lead[key]), priority?.level, priority?.total, status(lead), lead.sample ? '是' : '否'];
+      }),
+    ]);
+    tell(`已导出 ${rows.length} 家${activeView === 'crm' ? '已归档企业' : real.length ? '候选企业' : '虚构样本'}。`);
+  });
+  window.addEventListener('pagehide', () => { if (!online) saveDetailChanges(); });
+  const searchDialog = $('#search-dialog');
+  function runMessage(message, error = false) {
+    const status = $('#run-status');
+    status.textContent = message;
+    status.dataset.error = error;
+  }
+  function updateConfig() {
+    $('#offline-setup').hidden = online;
+    $('#provider-form').hidden = !config?.local;
+    $('#provider-state').textContent = config?.ready ? '已配置 Apify。' : config?.local ? '输入 Apify 访问令牌后即可开始检索。' : online ? '请为网站服务设置 APIFY_TOKEN 后重启服务。' : '';
+    $('#mobile-access').hidden = !config?.urls?.length;
+  }
+  $('#search-options').addEventListener('click', () => { updateConfig(); searchDialog.showModal(); });
+  $('#provider-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const field = event.currentTarget.elements.namedItem('token');
+    try {
+      await api('config', 'POST', { token: field.value.trim() });
+      field.value = '';
+      config = await api('config');
+      updateConfig();
+      runMessage('已配置令牌，点击一键检索开始。');
+    } catch (error) { $('#provider-state').textContent = error.message; }
+  });
+  $('#mobile-access').addEventListener('click', async () => {
+    try {
+      const { username, password } = await api('mobile-access');
+      const details = $('#mobile-details');
+      details.replaceChildren();
+      for (const url of config.urls) {
+        const item = document.createElement('p');
+        setLink(item, url);
+        details.append(item);
+      }
+      const credentials = document.createElement('p');
+      credentials.textContent = `用户名 ${username} · 口令 ${password}`;
+      details.append(credentials);
+      $('#mobile-dialog').showModal();
+    } catch (error) { runMessage(error.message, true); }
+  });
+  function refreshSearchButton() {
+    $('#run-search').disabled = Boolean(online && (!shared || requestPending || watching));
+  }
+  async function refreshWorkspace() {
+    const currentQueue = writeQueue;
+    await currentQueue;
+    if (syncBlocked || dirty || crmDirty || currentQueue !== writeQueue || document.querySelector('dialog[open]')) return;
+    const remote = await api('state');
+    if (syncBlocked || dirty || crmDirty || currentQueue !== writeQueue || document.querySelector('dialog[open]')) return;
+    if (remote.revision > shared.revision) {
+      shared = remote;
+      apiState(JSON.parse(JSON.stringify(remote)));
+    }
+  }
+  async function watchSearch() {
+    if (watching) return;
+    watching = true;
+    refreshSearchButton();
+    let active = false;
+    try {
+      const { job } = await api('job');
+      if (!job) return;
+      runMessage(job.message, job.status === 'failed' || Boolean(job.warnings?.length));
+      active = job.status === 'running';
+      if (job.status === 'complete') await refreshWorkspace();
+    } catch (error) { runMessage(error.message, true); }
+    finally {
+      if (active) {
+        setTimeout(() => { watching = false; watchSearch(); }, 2500);
+      } else {
+        watching = false;
+        refreshSearchButton();
+      }
+    }
+  }
+  $('#run-search').addEventListener('click', async () => {
+    if (!online || !config?.ready) {
+      updateConfig();
+      searchDialog.showModal();
+      return;
+    }
+    if (syncBlocked) { runMessage('请先处理本页未同步的修改。', true); return; }
+    const keywords = Array.from(document.querySelectorAll('#term-picker input:checked'), (item) => item.value);
+    if (!keywords.length) { runMessage('请至少选择一个关键词。', true); return; }
+    requestPending = true;
+    refreshSearchButton();
+    runMessage('正在提交检索任务…');
+    try {
+      saveDraft();
+      await writeQueue;
+      await api('search', 'POST', { keywords, limit: Number($('#search-limit').value) });
+      watchSearch();
+    } catch (error) { runMessage(error.message, true); }
+    finally { requestPending = false; refreshSearchButton(); }
+  });
+  async function startOnline() {
+    refreshSearchButton();
+    try {
+      const [remote, connection] = await Promise.all([api('state'), api('config')]);
+      config = connection;
+      shared = remote;
+      if (!remote.workspace) {
+        try {
+          const workspace = JSON.parse(JSON.stringify(state));
+          const { revision } = await api('state', 'PUT', { revision: remote.revision, workspace });
+          shared = { revision, workspace };
+        }
+        catch (error) {
+          if (error.status !== 409) throw error;
+          shared = await api('state');
+        }
+      }
+      apiState(JSON.parse(JSON.stringify(shared)));
+      updateConfig();
+      if (!config.ready) runMessage('配置 Apify 后开始检索。');
+      else await watchSearch();
+      setInterval(() => {
+        if (document.visibilityState === 'visible') refreshWorkspace().catch((error) => runMessage(error.message, true));
+      }, 6000);
+    } catch (error) { runMessage(error.message, true); }
+    finally { refreshSearchButton(); }
+  }
+  for (const [id, checked] of [['select-all', true], ['clear-all', false]]) {
+    $(`#${id}`).addEventListener('click', () => {
+      for (const input of document.querySelectorAll('#term-picker input')) input.checked = checked;
+    });
+  }
+  for (const term of searchTerms) {
+    const item = document.createElement('li');
+    item.textContent = `${term}${searchedTerms.has(term) ? ' · 已检索' : ''}`;
+    $('#keywords').append(item);
+    const label = document.createElement('label');
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.value = term;
+    checkbox.checked = true;
+    label.append(checkbox, term);
+    $('#term-picker').append(label);
+  }
+  updateWorkspaceView();
+  render();
+  if (online) startOnline();
+</script>
+</body>
+</html>

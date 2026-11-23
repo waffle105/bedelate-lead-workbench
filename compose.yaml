@@ -1,0 +1,26 @@
+services:
+  workbench:
+    build: .
+    environment:
+      WORKBENCH_PUBLIC_HOST: ${WORKBENCH_PUBLIC_HOST:?设置工作台域名}
+      WORKBENCH_PASSWORD: ${WORKBENCH_PASSWORD:?设置工作台登录口令}
+      APIFY_TOKEN: ${APIFY_TOKEN:-}
+    volumes:
+      - workbench-data:/data
+    restart: unless-stopped
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      WORKBENCH_PUBLIC_HOST: ${WORKBENCH_PUBLIC_HOST:?设置工作台域名}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    restart: unless-stopped
+volumes:
+  workbench-data:
+  caddy-data:
+  caddy-config:

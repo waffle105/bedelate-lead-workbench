@@ -1,0 +1,4 @@
+{$WORKBENCH_PUBLIC_HOST} {
+    encode zstd gzip
+    reverse_proxy workbench:8765
+}
